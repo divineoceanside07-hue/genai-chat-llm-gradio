@@ -2,18 +2,14 @@
 
 ### AIM:
 To design and deploy a "Chat with LLM" application by leveraging the Gradio Blocks UI framework to create an interactive interface for seamless user interaction with a large language model.
-
 ### PROBLEM STATEMENT:
  Large language models are usually accessed through code or APIs, which makes them hard for non-technical users to try. Users need a simple web interface where they can type a prompt and get a response, or hold a conversation that remembers earlier messages.
 ### DESIGN STEPS:
-
-Steps
 1.Install the required packages (gradio, transformers, torch) if they are missing.
 
 2.Load the tokenizer and model. The first run downloads about 1 GB.
 
 3.Define the generate function for completion, the random_reply function for the canned chatbot, and the respond function for the LLM chatbot.
-
 ### PROGRAM:
 ```python
 import os
