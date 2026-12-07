@@ -14,13 +14,6 @@ Steps
 
 3.Define the generate function for completion, the random_reply function for the canned chatbot, and the respond function for the LLM chatbot.
 
-4.Build the interface with gr.Blocks, with one tab for each app.
-Launch with demo.launch(server_name="0.0.0.0", server_port=7860).
-Open the app through the notebook's proxy URL (https://<your-hub-host>/user/<your-username>/proxy/7860/).
-Test each tab:
-Completion: enter a prompt, set the slider, press Generate.
-Random chatbot: send a few messages.
-LLM chatbot: ask a question, then a follow-up that depends on the first answer.
 ### PROGRAM:
 ```python
 import os
@@ -34,8 +27,6 @@ requests.adapters.DEFAULT_TIMEOUT = 60
 from dotenv import load_dotenv, find_dotenv
 _ = load_dotenv(find_dotenv()) # read local .env file
 hf_api_key = os.environ['HF_API_KEY']
-
-# Helper function
 import requests, json
 from text_generation import Client
 
@@ -105,7 +96,6 @@ with gr.Blocks() as demo:
     msg.submit(respond, inputs=[msg, chatbot], outputs=[msg, chatbot])
 gr.close_all()
 demo.launch(share=True, server_port=int(os.environ['PORT3']))
-
 ```
 ### OUTPUT:
 <img width="1917" height="922" alt="image" src="https://github.com/user-attachments/assets/2ed90e8e-2af7-4748-acc9-e5d9ca9af591" />
